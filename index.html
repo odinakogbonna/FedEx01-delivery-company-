@@ -902,7 +902,7 @@
             "TG-2016109-782": { item: "Smartphone", from: "Accra", to: "Johannesburg", startTime: Date.now() - 7200000 }
         };
 
-        // African-focused & Global Coordinate Lookup
+        // Fast local lookup for common cities
         const cityCoordinates = {
             "lagos": [6.5244, 3.3792],
             "abuja": [9.0765, 7.3986],
@@ -923,7 +923,7 @@
             "johannesburg": [-26.2041, 28.0473],
             "cape town": [-33.9249, 18.4241],
             "durban": [-29.8587, 31.0218],
-            "luanda": [ -8.8390, 13.2894],
+            "luanda": [-8.8390, 13.2894],
             "london": [51.5074, -0.1278],
             "paris": [48.8566, 2.3522],
             "new york": [40.7128, -74.0060],
@@ -931,13 +931,14 @@
             "dubai": [25.2048, 55.2708]
         };
 
+        const geocodeCache = {};
+
         // Listen for real-time cloud changes across all devices & browsers
         shipmentsRef.on('value', (snapshot) => {
             const data = snapshot.val();
             if (data) {
                 shipmentDatabase = data;
             } else {
-                // If database is empty, seed defaults
                 shipmentsRef.set(shipmentDatabase);
             }
             renderShipmentTable();
@@ -947,7 +948,7 @@
         function renderShipmentTable() {
             const tableBody = document.getElementById('shipmentTableBody');
             tableBody.innerHTML = '';
-            
+
             for (const [trackingNo, data] of Object.entries(shipmentDatabase)) {
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
@@ -991,6 +992,7 @@
         let map = null;
         let movingMarker = null;
         let timerInterval = null;
+        let activeRouteCoords = null;
 
         function showToast(message) {
             toastText.textContent = message;
@@ -1020,7 +1022,7 @@
             event.preventDefault();
             const randomDigits = Math.floor(100000 + Math.random() * 900000);
             const trackingNum = `FDX-2026-${randomDigits}`;
-            
+
             const itemName = document.getElementById('item').value.trim();
             const pickupLoc = document.getElementById('pickup').value.trim();
             const destLoc = document.getElementById('destination').value.trim();
@@ -1032,7 +1034,8 @@
                 startTime: Date.now()
             };
 
-            // Save to Firebase Cloud Database (Syncs to all devices instantly)
+            shipmentDatabase[trackingNum] = newShipment;
+            renderShipmentTable();
             db.ref('shipments/' + trackingNum).set(newShipment);
 
             document.getElementById('generatedTrackingNumber').value = trackingNum;
@@ -1042,9 +1045,9 @@
         }
 
         function copyTrackingNumber() {
-            const trackingInput = document.getElementById('generatedTrackingNumber');
-            trackingInput.select();
-            navigator.clipboard.writeText(trackingInput.value).then(() => {
+            const generatedInput = document.getElementById('generatedTrackingNumber');
+            generatedInput.select();
+            navigator.clipboard.writeText(generatedInput.value).then(() => {
                 showToast('Tracking number copied to clipboard!');
             });
         }
@@ -1055,30 +1058,44 @@
             document.getElementById('bookingFormSection').style.display = 'block';
         }
 
-        // Dynamic Coordinate Resolver
-        function getCoordsForCity(cityName) {
-            const cleanName = cityName.toLowerCase().trim();
-            for (let key in cityCoordinates) {
-                if (cleanName.includes(key)) {
+        // Resolve any country or city name to [lat, lng]
+        async function resolveCoords(placeName) {
+            const cleanName = (placeName || '').toLowerCase().trim();
+            if (!cleanName) return [6.5244, 3.3792];
+
+            for (const key in cityCoordinates) {
+                if (cleanName === key || cleanName.includes(key)) {
                     return cityCoordinates[key];
                 }
             }
-            let hash = 0;
-            for (let i = 0; i < cleanName.length; i++) {
-                hash = cleanName.charCodeAt(i) + ((hash << 5) - hash);
+
+            if (geocodeCache[cleanName]) {
+                return geocodeCache[cleanName];
             }
-            const lat = (Math.abs(hash) % 30) - 5;
-            const lng = ((hash >> 3) % 40) + 5;
-            return [lat, lng];
+
+            try {
+                const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(placeName)}`;
+                const res = await fetch(url, {
+                    headers: { 'Accept': 'application/json' }
+                });
+                const results = await res.json();
+                if (results && results.length > 0) {
+                    const coords = [parseFloat(results[0].lat), parseFloat(results[0].lon)];
+                    geocodeCache[cleanName] = coords;
+                    return coords;
+                }
+            } catch (err) {
+                console.warn("Geocoding lookup failed, using fallback:", err);
+            }
+
+            return [6.5244, 3.3792];
         }
 
         function updateModalUIFromProgress(trackingNo, progress, elapsed) {
             const shipment = shipmentDatabase[trackingNo];
-            if (!shipment) return;
+            if (!shipment || !activeRouteCoords) return;
 
-            const originCoords = getCoordsForCity(shipment.from);
-            const destCoords = getCoordsForCity(shipment.to);
-
+            const { originCoords, destCoords } = activeRouteCoords;
             const currentLat = originCoords[0] + (destCoords[0] - originCoords[0]) * progress;
             const currentLng = originCoords[1] + (destCoords[1] - originCoords[1]) * progress;
 
@@ -1086,13 +1103,15 @@
                 movingMarker.setLatLng([currentLat, currentLng]);
             }
 
-            let totalSeconds = Math.floor(elapsed / 1000);
-            let hrs = Math.floor(totalSeconds / 3600);
-            let mins = Math.floor((totalSeconds % 3600) / 60);
-            let secs = totalSeconds % 60;
-            let timeString = `${hrs}h ${mins}m ${secs}s`;
+            const totalSeconds = Math.floor(elapsed / 1000);
+            const hrs = Math.floor(totalSeconds / 3600);
+            const mins = Math.floor((totalSeconds % 3600) / 60);
+            const secs = totalSeconds % 60;
+            const timeString = `${hrs}h ${mins}m ${secs}s`;
 
             if (progress < 1) {
+                modalStatusPill.textContent = "In Transit";
+                modalStatusPill.style.background = "var(--fedex-orange)";
                 modalCurrentLocationText.textContent = `In Transit (Time Elapsed: ${timeString} / 48h) — En route to ${shipment.to}`;
             } else {
                 modalCurrentLocationText.textContent = `Delivered successfully to ${shipment.to}!`;
@@ -1106,16 +1125,60 @@
         }
 
         // Open Tracking Modal & Calculate Universal 48-hour transit progress
-        function openTrackingModal(trackingNo) {
+        async function openTrackingModal(trackingNo) {
             const shipment = shipmentDatabase[trackingNo] || { item: "Package", from: "Origin", to: "Destination", startTime: Date.now() };
-            
+
             modalTrackingNo.textContent = trackingNo;
             modalItemName.textContent = shipment.item;
             modalFrom.textContent = shipment.from;
             modalTo.textContent = shipment.to;
+            modalCurrentLocationText.textContent = `Resolving route (${shipment.from} → ${shipment.to})...`;
             modal.classList.add('active');
 
             if (timerInterval) clearInterval(timerInterval);
+            activeRouteCoords = null;
+
+            const [originCoords, destCoords] = await Promise.all([
+                resolveCoords(shipment.from),
+                resolveCoords(shipment.to)
+            ]);
+
+            activeRouteCoords = { originCoords, destCoords };
+
+            if (!map) {
+                map = L.map('map').setView(originCoords, 3);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    maxZoom: 18,
+                    attribution: '© OpenStreetMap'
+                }).addTo(map);
+            } else {
+                map.invalidateSize();
+            }
+
+            map.eachLayer((layer) => {
+                if (!layer._url) {
+                    map.removeLayer(layer);
+                }
+            });
+
+            L.marker(originCoords).addTo(map).bindPopup(`<b>Origin:</b> ${shipment.from}`);
+            L.marker(destCoords).addTo(map).bindPopup(`<b>Destination:</b> ${shipment.to}`);
+
+            const polyline = L.polyline([originCoords, destCoords], {
+                color: '#4d148c',
+                weight: 3,
+                dashArray: '5, 10'
+            }).addTo(map);
+            map.fitBounds(polyline.getBounds(), { padding: [30, 30] });
+
+            const cargoIcon = L.divIcon({
+                className: 'custom-cargo-icon',
+                html: '<div style="background:#ff6600; color:white; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(0,0,0,0.3);"><i class="fa-solid fa-plane" style="font-size:14px;"></i></div>',
+                iconSize: [32, 32],
+                iconAnchor: [16, 16]
+            });
+
+            movingMarker = L.marker(originCoords, { icon: cargoIcon }).addTo(map);
 
             const startTime = shipment.startTime || Date.now();
             const totalDuration = 48 * 60 * 60 * 1000; // 48 Hours
@@ -1130,43 +1193,6 @@
 
             calculateProgress();
             timerInterval = setInterval(calculateProgress, 1000);
-
-            setTimeout(() => {
-                const originCoords = getCoordsForCity(shipment.from);
-                const destCoords = getCoordsForCity(shipment.to);
-
-                if (!map) {
-                    map = L.map('map').setView([7.3, 20.0], 3);
-                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                        maxZoom: 18,
-                        attribution: '© OpenStreetMap'
-                    }).addTo(map);
-                } else {
-                    map.setView([7.3, 20.0], 3);
-                    map.invalidateSize();
-                }
-
-                map.eachLayer((layer) => {
-                    if (!layer._url) {
-                        map.removeLayer(layer);
-                    }
-                });
-
-                L.marker(originCoords).addTo(map).bindPopup(`<b>Origin:</b> ${shipment.from}`);
-                L.marker(destCoords).addTo(map).bindPopup(`<b>Destination:</b> ${shipment.to}`);
-
-                const polyline = L.polyline([originCoords, destCoords], { color: 'var(--fedex-purple)', weight: 3, dashArray: '5, 10' }).addTo(map);
-                map.fitBounds(polyline.getBounds(), { padding: [30, 30] });
-
-                const cargoIcon = L.divIcon({
-                    className: 'custom-cargo-icon',
-                    html: '<div style="background:var(--fedex-orange); color:white; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(0,0,0,0.3);"><i class="fa-solid fa-plane" style="font-size:14px;"></i></div>',
-                    iconSize: [32, 32],
-                    iconAnchor: [16, 16]
-                });
-
-                movingMarker = L.marker(originCoords, { icon: cargoIcon }).addTo(map);
-            }, 250);
         }
 
         trackBtn.addEventListener('click', () => {
@@ -1176,8 +1202,9 @@
                 return;
             }
             if (!shipmentDatabase[val]) {
-                // Automatically create and sync to cloud if not found
                 const newShipment = { item: "International Parcel", from: "Lagos", to: "Accra", startTime: Date.now() };
+                shipmentDatabase[val] = newShipment;
+                renderShipmentTable();
                 db.ref('shipments/' + val).set(newShipment);
             }
             openTrackingModal(val);
@@ -1197,4 +1224,3 @@
     </script>
 </body>
 </html>
- 
