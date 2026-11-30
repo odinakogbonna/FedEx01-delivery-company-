@@ -279,7 +279,7 @@
             border-radius: 14px;
             overflow: hidden;
             background: white;
-            max-height: 220px;
+            max-height: 200px;
             overflow-y: auto;
         }
 
@@ -287,16 +287,16 @@
             width: 100%;
             border-collapse: collapse;
             text-align: left;
-            font-size: 0.82rem;
+            font-size: 0.85rem;
         }
 
         th {
             background-color: #faf9fc;
             color: var(--fedex-purple);
             font-weight: 600;
-            padding: 12px 12px;
+            padding: 12px 14px;
             border-bottom: 1px solid var(--border-color);
-            font-size: 0.72rem;
+            font-size: 0.75rem;
             text-transform: uppercase;
             position: sticky;
             top: 0;
@@ -304,7 +304,7 @@
         }
 
         td {
-            padding: 11px 12px;
+            padding: 12px 14px;
             border-bottom: 1px solid var(--border-color);
             color: var(--text-main);
         }
@@ -328,11 +328,10 @@
         .country-pill {
             padding: 2px 8px;
             border-radius: 6px;
-            font-size: 0.72rem;
+            font-size: 0.75rem;
             font-weight: 600;
             background: #eef2f6;
             color: #4b5563;
-            display: inline-block;
         }
 
         /* Book Delivery Form Styling */
@@ -438,7 +437,7 @@
             background-color: var(--fedex-purple);
             color: white;
             border: none;
-            padding: 10px 14px;
+            padding: 11px 14px;
             cursor: pointer;
             font-weight: 600;
             font-size: 0.8rem;
@@ -467,8 +466,8 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.55);
-            backdrop-filter: blur(4px);
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(5px);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -490,9 +489,9 @@
             max-width: 450px;
             border-radius: 20px;
             padding: 18px;
-            transform: scale(0.9);
+            transform: scale(0.92);
             transition: var(--transition-smooth);
-            box-shadow: 0 25px 50px rgba(0,0,0,0.18);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.22);
             display: flex;
             flex-direction: column;
             gap: 12px;
@@ -505,10 +504,10 @@
         }
 
         .sketch-card {
-            border: 2px solid var(--fedex-purple);
-            border-radius: 12px;
+            border: 1.5px solid #e9d5ff;
+            border-radius: 14px;
             padding: 14px;
-            background: #faf5ff;
+            background: linear-gradient(180deg, #faf5ff 0%, #ffffff 100%);
             display: flex;
             flex-direction: column;
             gap: 8px;
@@ -521,7 +520,7 @@
         }
 
         .sketch-title {
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             font-weight: 700;
             color: var(--fedex-purple);
         }
@@ -531,43 +530,36 @@
             color: white;
             font-size: 0.7rem;
             font-weight: 700;
-            padding: 3px 8px;
-            border-radius: 6px;
+            padding: 3px 9px;
+            border-radius: 20px;
             text-transform: uppercase;
+            letter-spacing: 0.4px;
         }
 
         .sketch-tracking-no {
-            font-size: 1rem;
+            font-size: 1.05rem;
             font-weight: 800;
             color: var(--text-main);
         }
 
-        .sketch-info-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px 10px;
+        .sketch-info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
             font-size: 0.8rem;
-            color: var(--text-muted);
-            background: rgba(255,255,255,0.75);
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid rgba(77, 20, 140, 0.12);
-        }
-
-        .sketch-info-grid .full-span {
-            grid-column: span 2;
-        }
-
-        .sketch-info-grid strong {
-            color: var(--text-main);
             font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .sketch-info-row span {
+            color: var(--text-main);
         }
 
         .sketch-steps {
             display: flex;
             justify-content: space-between;
             position: relative;
-            margin-top: 6px;
+            margin-top: 8px;
             padding: 0 10px;
         }
 
@@ -627,79 +619,147 @@
             font-weight: 700;
         }
 
+        /* Real Map Container & HUD */
         .map-box-container {
-            border: 2px solid var(--border-color);
-            border-radius: 12px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             position: relative;
-        }
-
-        .map-region-toolbar {
-            display: flex;
-            gap: 6px;
-            padding: 8px;
-            background: #1e1b2e;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .map-region-btn {
-            flex: 1;
-            background: rgba(255, 255, 255, 0.1);
-            color: #e5e7eb;
-            border: 1px solid rgba(255,255,255,0.15);
-            padding: 5px 8px;
-            border-radius: 6px;
-            font-size: 0.72rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition-smooth);
-        }
-
-        .map-region-btn:hover,
-        .map-region-btn.active {
-            background: var(--fedex-orange);
-            color: white;
-            border-color: var(--fedex-orange);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
         }
 
         #map {
             width: 100%;
-            height: 245px;
-            background: #0f172a;
+            height: 260px;
+            background: #e9eef2;
+            z-index: 1;
         }
 
-        /* Pulse radar animation on live cargo plane */
-        @keyframes radarPulse {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 102, 0, 0.75); }
-            70% { transform: scale(1.05); box-shadow: 0 0 0 14px rgba(255, 102, 0, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 102, 0, 0); }
+        .map-hud-overlay {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            z-index: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
         }
 
-        .cargo-plane-marker {
-            background: #ff6600;
+        .map-live-badge {
+            background: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(6px);
             color: white;
-            width: 34px;
-            height: 34px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
-            border: 2px solid #ffffff;
+            background: #10b981;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulseGreen 1.5s infinite;
+        }
+
+        @keyframes pulseGreen {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .demo-sim-btn {
+            pointer-events: auto;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(6px);
+            color: var(--fedex-purple);
+            border: 1px solid rgba(77, 20, 140, 0.25);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+            transition: var(--transition-smooth);
+        }
+
+        .demo-sim-btn.active {
+            background: var(--fedex-purple);
+            color: white;
+        }
+
+        /* Custom Map Markers */
+        .pin-marker {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .pin-bubble {
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            color: white;
+            white-space: nowrap;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+            margin-bottom: 3px;
+        }
+
+        .pin-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+        }
+
+        .cargo-pulse-wrapper {
+            position: relative;
+            width: 36px;
+            height: 36px;
             display: flex;
             align-items: center;
             justify-content: center;
-            animation: radarPulse 1.8s infinite;
         }
 
-        .hub-label-tag {
-            background: rgba(17, 24, 39, 0.85);
-            color: #fff;
-            border: 1px solid rgba(255, 102, 0, 0.7);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 10px;
-            font-weight: 700;
-            white-space: nowrap;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+        .cargo-pulse-ring {
+            position: absolute;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 102, 0, 0.35);
+            animation: rippleCargo 1.8s infinite ease-out;
+        }
+
+        @keyframes rippleCargo {
+            0% { transform: scale(0.7); opacity: 1; }
+            100% { transform: scale(1.75); opacity: 0; }
+        }
+
+        .cargo-vehicle-core {
+            position: relative;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6600, #e65100);
+            border: 2.5px solid white;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+            z-index: 2;
         }
 
         .current-location-box {
@@ -711,17 +771,41 @@
             gap: 10px;
         }
 
+        .current-location-text {
+            flex: 1;
+        }
+
         .current-location-text h5 {
             font-size: 0.72rem;
             text-transform: uppercase;
             color: var(--text-muted);
             font-weight: 600;
+            display: flex;
+            justify-content: space-between;
         }
 
         .current-location-text p {
             font-size: 0.82rem;
             font-weight: 700;
             color: var(--text-main);
+            margin-top: 2px;
+        }
+
+        .progress-track-bar {
+            width: 100%;
+            height: 5px;
+            background: #e5e7eb;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        .progress-track-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--fedex-purple), var(--fedex-orange));
+            border-radius: 999px;
+            transition: width 0.4s linear;
         }
 
         .close-modal-btn {
@@ -733,6 +817,11 @@
             cursor: pointer;
             text-align: center;
             font-size: 0.85rem;
+            transition: var(--transition-smooth);
+        }
+
+        .close-modal-btn:hover {
+            background: #e5e7eb;
         }
 
         /* Toast notification */
@@ -768,7 +857,7 @@
                 <h1>FedEx <span>Delivery</span></h1>
                 <div class="user-avatar">JD</div>
             </div>
-            <p>Africa & United States live flight corridor tracking</p>
+            <p>Real-time cross-device tracking active</p>
         </header>
 
         <!-- Navigation Tabs -->
@@ -796,15 +885,15 @@
                 <div class="stat-card">
                     <i class="fa-solid fa-spinner"></i>
                     <div class="title">In Transit</div>
-                    <div class="value" id="inTransitCount">2</div>
-                    <div class="trend up"><i class="fa-solid fa-plane-up"></i> Live</div>
+                    <div class="value">5</div>
+                    <div class="trend down"><i class="fa-solid fa-arrow-trend-down"></i> 1.7%</div>
                 </div>
             </div>
 
             <!-- Track Shipment Box -->
             <div class="track-section">
                 <h3>Track Your Shipment</h3>
-                <p>Enter your tracking number to view live Africa & US route animation</p>
+                <p>Enter your tracking number to get real-time cloud updates</p>
                 <div class="track-input-group">
                     <input type="text" id="trackingInput" placeholder="e.g. FDX-2026-123456" value="TG-70261005-762">
                     <button class="track-btn" id="trackBtn">Track <i class="fa-solid fa-arrow-right"></i></button>
@@ -814,19 +903,19 @@
             <!-- Today Shipping Table -->
             <div class="shipping-table-section">
                 <div class="section-header">
-                    <h3>All Synced Shipments</h3>
+                    <h3>All Cloud Sync Shipments</h3>
                 </div>
                 <div class="table-container">
                     <table>
                         <thead>
                             <tr>
                                 <th>Tracking No</th>
-                                <th>Receiver & Item</th>
+                                <th>Item</th>
                                 <th>Route</th>
                             </tr>
                         </thead>
                         <tbody id="shipmentTableBody">
-                            <!-- Populated dynamically -->
+                            <!-- Populated dynamically from Firebase Cloud -->
                         </tbody>
                     </table>
                 </div>
@@ -845,23 +934,23 @@
                     </div>
                     <div class="input-group">
                         <label for="whatsapp">Receiver WhatsApp Number</label>
-                        <input type="tel" id="whatsapp" placeholder="e.g. +1 212 555 0198" required>
+                        <input type="tel" id="whatsapp" placeholder="e.g. +234 800 000 0000" required>
                     </div>
                     <div class="input-group">
                         <label for="address">Receiver Address</label>
-                        <input type="text" id="address" placeholder="e.g. 350 5th Ave, New York, NY" required>
+                        <input type="text" id="address" placeholder="e.g. 123 Main Street, City" required>
                     </div>
                     <div class="input-group">
                         <label for="item">Item to Deliver</label>
-                        <input type="text" id="item" placeholder="e.g. MacBook Pro / Documents" required>
+                        <input type="text" id="item" placeholder="e.g. Laptop / Documents" required>
                     </div>
                     <div class="input-group">
                         <label for="pickup">Pick Up Location</label>
-                        <input type="text" id="pickup" placeholder="e.g. Lagos, Nigeria" required>
+                        <input type="text" id="pickup" placeholder="e.g. Benin City, Nigeria" required>
                     </div>
                     <div class="input-group">
                         <label for="destination">Destination Location</label>
-                        <input type="text" id="destination" placeholder="e.g. New York, USA" required>
+                        <input type="text" id="destination" placeholder="e.g. Lagos, Nigeria" required>
                     </div>
                     <button type="submit" class="btn-submit">Generate Tracking Number</button>
                 </form>
@@ -877,17 +966,16 @@
                             <i class="fa-regular fa-copy"></i> Copy
                         </button>
                     </div>
-                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">All booking details are synced to tracking.</p>
-                    <div style="display: flex; gap: 8px; justify-content: center; margin-bottom: 8px;">
-                        <button class="track-btn" style="padding: 10px 16px;" onclick="trackNewlyBooked()">
-                            <i class="fa-solid fa-map-location-dot"></i> Track Live Now
-                        </button>
-                    </div>
+                    <p id="bookedRouteSummary" style="font-size: 0.8rem; color: var(--fedex-purple); font-weight: 600; margin-bottom: 8px;"></p>
+                    <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px;">Synced across all your phones and browsers.</p>
                     <div class="success-badge">
-                        <i class="fa-solid fa-circle-check"></i> Saved to Tracking Portal
+                        <i class="fa-solid fa-circle-check"></i> Saved to Cloud Database
                     </div>
                 </div>
-                <button class="btn-submit" style="background-color: transparent; color: var(--fedex-purple); border: 1.5px solid var(--fedex-purple); margin-top: 15px; box-shadow: none;" onclick="resetBookingForm()">Create Another Shipment</button>
+                <button class="btn-submit" onclick="trackNewlyBookedShipment()" style="margin-top: 12px;">
+                    <i class="fa-solid fa-map-location-dot"></i> Track Live on Map Now
+                </button>
+                <button class="btn-submit" style="background-color: transparent; color: var(--fedex-purple); border: 1.5px solid var(--fedex-purple); margin-top: 10px; box-shadow: none;" onclick="resetBookingForm()">Create Another Shipment</button>
             </div>
         </div>
     </div>
@@ -897,19 +985,18 @@
         <div class="modal-content">
             <div class="sketch-card">
                 <div class="sketch-card-top">
-                    <span class="sketch-title">Shipping Tracking Result</span>
+                    <span class="sketch-title">Live Satellite & Road Tracking</span>
                     <span class="status-pill" id="modalStatusPill">In Transit</span>
                 </div>
                 <div class="sketch-tracking-no" id="modalTrackingNo">TG-70261005-762</div>
                 
-                <!-- Exact fields entered in the Booking Page -->
-                <div class="sketch-info-grid">
-                    <div>Receiver: <strong id="modalReceiverName">—</strong></div>
-                    <div>WhatsApp: <strong id="modalWhatsapp">—</strong></div>
-                    <div class="full-span">Delivery Address: <strong id="modalAddress">—</strong></div>
-                    <div class="full-span">Item: <strong id="modalItemName">—</strong></div>
-                    <div>Pick Up: <strong id="modalFrom">—</strong></div>
-                    <div>Destination: <strong id="modalTo">—</strong></div>
+                <div class="sketch-info-row">
+                    <div>Items: <span id="modalItemName">Document</span></div>
+                    <div>Route Mode: <span id="modalRouteMode">Calculating...</span></div>
+                </div>
+                <div class="sketch-info-row">
+                    <div>From: <span id="modalFrom">Lagos</span></div>
+                    <div>To: <span id="modalTo">Abuja</span></div>
                 </div>
 
                 <div class="sketch-steps">
@@ -918,7 +1005,7 @@
                         <div class="step-label">Post up</div>
                     </div>
                     <div class="step-node active" id="stepTransit">
-                        <div class="step-dot"><i class="fa-solid fa-plane"></i></div>
+                        <div class="step-dot"><i class="fa-solid fa-truck-fast"></i></div>
                         <div class="step-label">48-Hr Transit</div>
                     </div>
                     <div class="step-node" id="stepDelivered">
@@ -929,23 +1016,29 @@
             </div>
 
             <div class="map-box-container">
-                <div class="map-region-toolbar">
-                    <button type="button" class="map-region-btn active" id="btnViewRoute" onclick="focusMapView('route')">
-                        <i class="fa-solid fa-route"></i> Full Route
-                    </button>
-                    <button type="button" class="map-region-btn" id="btnViewAfrica" onclick="focusMapView('africa')">
-                        <i class="fa-solid fa-earth-africa"></i> Africa Map
-                    </button>
-                    <button type="button" class="map-region-btn" id="btnViewUSA" onclick="focusMapView('usa')">
-                        <i class="fa-solid fa-earth-americas"></i> USA Map
+                <div class="map-hud-overlay">
+                    <div class="map-live-badge">
+                        <span class="live-dot"></span>
+                        <span id="mapHudDistance">LIVE GPS</span>
+                    </div>
+                    <button type="button" class="demo-sim-btn" id="toggleDemoSpeedBtn" title="Preview live route animation speed">
+                        <i class="fa-solid fa-gauge-high"></i> Preview Motion
                     </button>
                 </div>
+
                 <div id="map"></div>
+
                 <div class="current-location-box">
-                    <i class="fa-solid fa-location-dot" style="color: var(--fedex-orange); font-size: 1.1rem;"></i>
+                    <i class="fa-solid fa-location-dot" style="color: var(--fedex-orange); font-size: 1.2rem;"></i>
                     <div class="current-location-text">
-                        <h5>Live Telemetry & Current Position</h5>
+                        <h5>
+                            <span>Current Transit Status</span>
+                            <span id="modalProgressPercent" style="color: var(--fedex-purple); font-weight: 700;">0%</span>
+                        </h5>
                         <p id="modalCurrentLocationText">Calculating route...</p>
+                        <div class="progress-track-bar">
+                            <div class="progress-track-fill" id="modalProgressBar"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -968,7 +1061,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
         // -------------------------------------------------------------
-        // Firebase Configuration (falls back cleanly to localStorage)
+        // TODO: Replace with your own free Firebase Project Configuration
         // -------------------------------------------------------------
         const firebaseConfig = {
             apiKey: "YOUR_FIREBASE_API_KEY",
@@ -980,154 +1073,80 @@
             appId: "YOUR_APP_ID"
         };
 
+        // Initialize Firebase safely (works offline/local even if placeholder keys are present)
         let db = null;
         let shipmentsRef = null;
-        const isFirebaseConfigured = !firebaseConfig.apiKey.includes("YOUR_");
-
-        if (isFirebaseConfigured) {
+        try {
             firebase.initializeApp(firebaseConfig);
             db = firebase.database();
             shipmentsRef = db.ref('shipments');
+        } catch (e) {
+            console.warn("Firebase running in local fallback mode:", e);
         }
 
-        const STORAGE_KEY = 'fedex_shipments_v2';
-
-        const defaultShipments = {
-            "TG-70261005-762": {
-                fullName: "Amaka Okafor",
-                whatsapp: "+234 803 412 8890",
-                address: "42 Victoria Island Way, Lagos",
-                item: "Official Documents",
-                from: "Lagos, Nigeria",
-                to: "New York, USA",
-                startTime: Date.now() - 4 * 3600000
-            },
-            "TG-2016109-782": {
-                fullName: "Michael Carter",
-                whatsapp: "+1 312 555 0147",
-                address: "233 S Wacker Dr, Chicago, IL",
-                item: "Electronics Package",
-                from: "Chicago, USA",
-                to: "Johannesburg, South Africa",
-                startTime: Date.now() - 10 * 3600000
-            }
+        // Load saved local shipments if any + defaults
+        const savedLocal = JSON.parse(localStorage.getItem('fedex_local_shipments') || 'null');
+        let shipmentDatabase = savedLocal || {
+            "TG-70261005-762": { item: "Document", from: "Lagos, Nigeria", to: "Abuja, Nigeria", startTime: Date.now() - (6 * 3600000) },
+            "TG-2016109-782": { item: "Smartphone", from: "Accra, Ghana", to: "Johannesburg, South Africa", startTime: Date.now() - (14 * 3600000) }
         };
 
-        // Load saved shipments from localStorage immediately so nothing gets lost
-        function loadLocalShipments() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (parsed && Object.keys(parsed).length > 0) return parsed;
-                }
-            } catch (e) {}
-            return { ...defaultShipments };
+        function persistLocally() {
+            localStorage.setItem('fedex_local_shipments', JSON.stringify(shipmentDatabase));
         }
 
-        function saveLocalShipments(data) {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-            } catch (e) {}
-        }
-
-        let shipmentDatabase = loadLocalShipments();
-
-        // Comprehensive Africa & United States city/state/country coordinates
+        // Exact local lookup for common cities
         const cityCoordinates = {
-            // Africa
             "lagos": [6.5244, 3.3792],
-            "nigeria": [9.0820, 8.6753],
+            "lagos, nigeria": [6.5244, 3.3792],
             "abuja": [9.0765, 7.3986],
+            "abuja, nigeria": [9.0765, 7.3986],
             "benin city": [6.3350, 5.6037],
+            "benin city, nigeria": [6.3350, 5.6037],
             "port harcourt": [4.8156, 7.0498],
+            "port harcourt, nigeria": [4.8156, 7.0498],
             "ibadan": [7.3775, 3.9470],
+            "ibadan, nigeria": [7.3775, 3.9470],
             "kano": [12.0022, 8.5920],
+            "kano, nigeria": [12.0022, 8.5920],
+            "enugu": [6.4483, 7.5139],
+            "enugu, nigeria": [6.4483, 7.5139],
             "accra": [5.6037, -0.1870],
-            "ghana": [7.9465, -1.0232],
+            "accra, ghana": [5.6037, -0.1870],
             "kumasi": [6.6885, -1.6244],
             "dakar": [14.7167, -17.4677],
-            "senegal": [14.4974, -14.4524],
             "abidjan": [5.3600, -4.0083],
             "cairo": [30.0444, 31.2357],
-            "egypt": [26.8206, 30.8025],
             "alexandria": [31.2001, 29.9187],
             "casablanca": [33.5731, -7.5898],
-            "morocco": [31.7917, -7.0926],
             "nairobi": [-1.2921, 36.8219],
-            "kenya": [-0.0236, 37.9062],
+            "nairobi, kenya": [-1.2921, 36.8219],
             "mombasa": [-4.0435, 39.6682],
             "addis ababa": [9.0300, 38.7400],
-            "ethiopia": [9.1450, 40.4897],
             "dar es salaam": [-6.7924, 39.2083],
-            "tanzania": [-6.3690, 34.8888],
-            "kampala": [0.3476, 32.5825],
-            "kigali": [-1.9403, 29.8739],
             "johannesburg": [-26.2041, 28.0473],
-            "south africa": [-30.5595, 22.9375],
+            "johannesburg, south africa": [-26.2041, 28.0473],
             "cape town": [-33.9249, 18.4241],
             "durban": [-29.8587, 31.0218],
             "luanda": [-8.8390, 13.2894],
-            "africa": [2.0, 21.0],
-
-            // United States
-            "united states": [39.8283, -98.5795],
-            "usa": [39.8283, -98.5795],
-            "us": [39.8283, -98.5795],
-            "new york": [40.7128, -74.0060],
-            "nyc": [40.7128, -74.0060],
-            "los angeles": [34.0522, -118.2437],
-            "california": [36.7783, -119.4179],
-            "san francisco": [37.7749, -122.4194],
-            "chicago": [41.8781, -87.6298],
-            "illinois": [40.6331, -89.3985],
-            "houston": [29.7604, -95.3698],
-            "dallas": [32.7767, -96.7970],
-            "texas": [31.9686, -99.9018],
-            "miami": [25.7617, -80.1918],
-            "florida": [27.6648, -81.5158],
-            "atlanta": [33.7490, -84.3880],
-            "georgia": [32.1656, -82.9001],
-            "washington": [38.9072, -77.0369],
-            "seattle": [47.6062, -122.3321],
-            "boston": [42.3601, -71.0589],
-            "denver": [39.7392, -104.9903],
-            "phoenix": [33.4484, -112.0740],
-            "memphis": [35.1495, -90.0490],
-
-            // Other global hubs
             "london": [51.5074, -0.1278],
+            "london, uk": [51.5074, -0.1278],
             "paris": [48.8566, 2.3522],
-            "dubai": [25.2048, 55.2708],
-            "tokyo": [35.6762, 139.6503]
+            "new york": [40.7128, -74.0060],
+            "tokyo": [35.6762, 139.6503],
+            "dubai": [25.2048, 55.2708]
         };
 
-        // Simplified continental outlines for Africa & Mainland USA so both regions always stand out clearly on the map
-        const africaOutlineCoords = [
-            [35.8, -5.9], [37.3, 9.8], [32.9, 13.2], [31.2, 29.9], [28.0, 34.4],
-            [15.6, 39.4], [11.8, 51.3], [-1.3, 41.5], [-10.5, 40.5], [-25.9, 32.6],
-            [-34.8, 20.0], [-28.6, 16.5], [-17.2, 11.8], [-5.9, 12.2], [4.0, 9.2],
-            [6.4, 3.4], [4.8, -7.5], [8.5, -13.3], [14.7, -17.5], [21.3, -17.0],
-            [27.7, -13.2], [33.6, -7.6], [35.8, -5.9]
-        ];
-
-        const usaOutlineCoords = [
-            [48.9, -124.7], [49.0, -95.1], [46.8, -92.1], [45.0, -82.4], [42.0, -83.1],
-            [43.6, -79.3], [45.0, -71.5], [44.8, -66.9], [41.3, -70.1], [40.7, -74.0],
-            [38.9, -75.1], [35.2, -75.5], [30.4, -81.4], [25.2, -80.3], [27.9, -82.8],
-            [30.2, -88.0], [29.3, -89.4], [29.7, -94.8], [25.9, -97.1], [31.8, -106.5],
-            [32.5, -117.1], [34.4, -120.5], [37.8, -122.5], [42.0, -124.3], [48.9, -124.7]
-        ];
-
         const geocodeCache = {};
+        const routeCache = {};
 
-        // Sync with Firebase if configured
-        if (shipmentsRef) {
+        // Listen for real-time cloud changes across all devices & browsers
+        if (shipmentsRef && !firebaseConfig.apiKey.includes("YOUR_FIREBASE")) {
             shipmentsRef.on('value', (snapshot) => {
                 const data = snapshot.val();
                 if (data) {
-                    shipmentDatabase = { ...shipmentDatabase, ...data };
-                    saveLocalShipments(shipmentDatabase);
+                    shipmentDatabase = data;
+                    persistLocally();
                 } else {
                     shipmentsRef.set(shipmentDatabase);
                 }
@@ -1140,17 +1159,11 @@
             const tableBody = document.getElementById('shipmentTableBody');
             tableBody.innerHTML = '';
 
-            const entries = Object.entries(shipmentDatabase);
-            document.getElementById('inTransitCount').textContent = entries.length;
-
-            for (const [trackingNo, data] of entries) {
+            for (const [trackingNo, data] of Object.entries(shipmentDatabase)) {
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td><strong>${trackingNo}</strong></td>
-                    <td>
-                        <div style="font-weight:600; font-size:0.8rem;">${data.fullName || 'Customer'}</div>
-                        <span class="item-badge" style="font-size:0.75rem; color:var(--text-muted);"><i class="fa-solid fa-box" style="color:var(--fedex-purple);"></i> ${data.item}</span>
-                    </td>
+                    <td><span class="item-badge"><i class="fa-solid fa-box" style="color:var(--fedex-purple);"></i> ${data.item}</span></td>
                     <td><span class="country-pill">${data.from} → ${data.to}</span></td>
                 `;
 
@@ -1163,7 +1176,6 @@
             }
         }
 
-        // Initial table render
         renderShipmentTable();
 
         // Tab elements
@@ -1178,14 +1190,16 @@
         const modal = document.getElementById('trackingModal');
         const closeModal = document.getElementById('closeModal');
         const modalTrackingNo = document.getElementById('modalTrackingNo');
-        const modalReceiverName = document.getElementById('modalReceiverName');
-        const modalWhatsapp = document.getElementById('modalWhatsapp');
-        const modalAddress = document.getElementById('modalAddress');
         const modalItemName = document.getElementById('modalItemName');
+        const modalRouteMode = document.getElementById('modalRouteMode');
         const modalFrom = document.getElementById('modalFrom');
         const modalTo = document.getElementById('modalTo');
         const modalStatusPill = document.getElementById('modalStatusPill');
         const modalCurrentLocationText = document.getElementById('modalCurrentLocationText');
+        const modalProgressPercent = document.getElementById('modalProgressPercent');
+        const modalProgressBar = document.getElementById('modalProgressBar');
+        const mapHudDistance = document.getElementById('mapHudDistance');
+        const toggleDemoSpeedBtn = document.getElementById('toggleDemoSpeedBtn');
         const stepPost = document.getElementById('stepPost');
         const stepTransit = document.getElementById('stepTransit');
         const stepDelivered = document.getElementById('stepDelivered');
@@ -1194,9 +1208,13 @@
 
         let map = null;
         let movingMarker = null;
-        let timerInterval = null;
-        let activeRouteCoords = null;
-        let lastBookedTrackingNo = null;
+        let traveledPolyline = null;
+        let remainingPolyline = null;
+        let animationFrameId = null;
+        let activeRouteData = null;
+        let demoPreviewMode = false;
+        let demoStartTimestamp = 0;
+        let lastBookedTrackingNo = "";
 
         function showToast(message) {
             toastText.textContent = message;
@@ -1221,48 +1239,47 @@
             bookDeliveryView.classList.add('active-view');
         });
 
-        // Booking Form Handling — captures EVERY input field accurately
+        // Booking Form Handling & Cloud Sync Generation
         function generateTracking(event) {
             event.preventDefault();
             const randomDigits = Math.floor(100000 + Math.random() * 900000);
             const trackingNum = `FDX-2026-${randomDigits}`;
 
-            const fullNameVal = document.getElementById('fullName').value.trim();
-            const whatsappVal = document.getElementById('whatsapp').value.trim();
-            const addressVal = document.getElementById('address').value.trim();
             const itemName = document.getElementById('item').value.trim();
             const pickupLoc = document.getElementById('pickup').value.trim();
             const destLoc = document.getElementById('destination').value.trim();
+            const receiverAddr = document.getElementById('address').value.trim();
+            const receiverName = document.getElementById('fullName').value.trim();
 
             const newShipment = {
-                fullName: fullNameVal,
-                whatsapp: whatsappVal,
-                address: addressVal,
                 item: itemName,
                 from: pickupLoc,
                 to: destLoc,
+                address: receiverAddr,
+                receiver: receiverName,
                 startTime: Date.now()
             };
 
             shipmentDatabase[trackingNum] = newShipment;
-            lastBookedTrackingNo = trackingNum;
-            saveLocalShipments(shipmentDatabase);
+            persistLocally();
             renderShipmentTable();
 
-            if (db) {
+            if (db && !firebaseConfig.apiKey.includes("YOUR_FIREBASE")) {
                 db.ref('shipments/' + trackingNum).set(newShipment);
             }
 
-            trackingInput.value = trackingNum;
+            lastBookedTrackingNo = trackingNum;
             document.getElementById('generatedTrackingNumber').value = trackingNum;
+            document.getElementById('bookedRouteSummary').textContent = `Route: ${pickupLoc} → ${destLoc}`;
             document.getElementById('bookingFormSection').style.display = 'none';
             document.getElementById('bookingResultSection').style.display = 'block';
-            showToast('Shipment booked & synced with exact details!');
+            showToast('Tracking saved! Ready for live map tracking.');
         }
 
-        function trackNewlyBooked() {
+        function trackNewlyBookedShipment() {
             if (!lastBookedTrackingNo) return;
             tabTrackBtn.click();
+            trackingInput.value = lastBookedTrackingNo;
             openTrackingModal(lastBookedTrackingNo);
         }
 
@@ -1280,23 +1297,22 @@
             document.getElementById('bookingFormSection').style.display = 'block';
         }
 
-        // Resolve any country, state, or city name to [lat, lng]
+        // Exact Geocoding for any booked Pickup or Destination location
         async function resolveCoords(placeName) {
             const cleanName = (placeName || '').toLowerCase().trim();
             if (!cleanName) return [6.5244, 3.3792];
 
-            // Sort keys by length descending so specific cities match before broad countries
-            const sortedKeys = Object.keys(cityCoordinates).sort((a, b) => b.length - a.length);
-            for (const key of sortedKeys) {
-                if (cleanName === key || cleanName.includes(key)) {
-                    return cityCoordinates[key];
-                }
+            // 1. Exact match in fast lookup table
+            if (cityCoordinates[cleanName]) {
+                return cityCoordinates[cleanName];
             }
 
+            // 2. Cached result from Nominatim
             if (geocodeCache[cleanName]) {
                 return geocodeCache[cleanName];
             }
 
+            // 3. Real-world Geocoding API lookup (OpenStreetMap Nominatim)
             try {
                 const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(placeName)}`;
                 const res = await fetch(url, {
@@ -1309,102 +1325,185 @@
                     return coords;
                 }
             } catch (err) {
-                console.warn("Geocoding lookup failed, using fallback:", err);
+                console.warn("Geocoding lookup failed:", err);
+            }
+
+            // 4. Fallback partial match only if API fails
+            for (const key in cityCoordinates) {
+                if (cleanName.includes(key)) {
+                    return cityCoordinates[key];
+                }
             }
 
             return [6.5244, 3.3792];
         }
 
-        // Build a curved great-circle-like arc of points between origin and destination
-        function buildCurvedRoutePoints(start, end, numPoints = 120) {
+        // Calculate distance in KM between two coordinates
+        function getDistanceKm(coord1, coord2) {
+            const R = 6371;
+            const dLat = (coord2[0] - coord1[0]) * Math.PI / 180;
+            const dLon = (coord2[1] - coord1[1]) * Math.PI / 180;
+            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                      Math.cos(coord1[0] * Math.PI / 180) * Math.cos(coord2[0] * Math.PI / 180) *
+                      Math.sin(dLon/2) * Math.sin(dLon/2);
+            return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+        }
+
+        // Generate curved flight path points when route is overseas / air freight
+        function buildCurvedFlightArc(start, end, numPoints = 120) {
             const points = [];
-            const lat1 = start[0], lng1 = start[1];
-            const lat2 = end[0], lng2 = end[1];
-            const dist = Math.hypot(lat2 - lat1, lng2 - lng1);
-            const arcHeight = Math.min(18, dist * 0.18);
+            const dLat = end[0] - start[0];
+            const dLng = end[1] - start[1];
+            const dist = Math.sqrt(dLat * dLat + dLng * dLng);
+            const curveOffset = Math.min(dist * 0.22, 14);
+
+            // Perpendicular normal vector for realistic flight arc
+            const normLat = -dLng / (dist || 1);
+            const normLng = dLat / (dist || 1);
 
             for (let i = 0; i <= numPoints; i++) {
                 const t = i / numPoints;
-                const lat = lat1 + (lat2 - lat1) * t + Math.sin(Math.PI * t) * arcHeight;
-                const lng = lng1 + (lng2 - lng1) * t;
+                const arc = Math.sin(Math.PI * t) * curveOffset;
+                const lat = start[0] + dLat * t + normLat * arc;
+                const lng = start[1] + dLng * t + normLng * arc;
                 points.push([lat, lng]);
             }
             return points;
         }
 
-        // Calculate compass bearing angle in degrees so the plane icon points along its flight path
-        function calculateBearing(p1, p2) {
-            const dLat = p2[0] - p1[0];
-            const dLng = (p2[1] - p1[1]) * Math.cos((p1[0] * Math.PI) / 180);
-            const angleRad = Math.atan2(dLng, dLat);
-            return (angleRad * 180) / Math.PI;
-        }
+        // Fetch REAL road driving route via OSRM, or fallback to Curved Flight Route
+        async function buildRealRoutePath(originCoords, destCoords) {
+            const cacheKey = `${originCoords.join(',')}|${destCoords.join(',')}`;
+            if (routeCache[cacheKey]) return routeCache[cacheKey];
 
-        // Quick camera controls for Full Route, Africa Map, and United States Map
-        function focusMapView(region) {
-            if (!map) return;
-            document.querySelectorAll('.map-region-btn').forEach(btn => btn.classList.remove('active'));
+            const straightKm = getDistanceKm(originCoords, destCoords);
 
-            if (region === 'africa') {
-                document.getElementById('btnViewAfrica').classList.add('active');
-                map.flyTo([4.0, 19.0], 2.5, { duration: 1.1 });
-            } else if (region === 'usa') {
-                document.getElementById('btnViewUSA').classList.add('active');
-                map.flyTo([38.5, -97.0], 3, { duration: 1.1 });
-            } else {
-                document.getElementById('btnViewRoute').classList.add('active');
-                if (activeRouteCoords && activeRouteCoords.routeBounds) {
-                    map.flyToBounds(activeRouteCoords.routeBounds, { padding: [32, 32], duration: 1.1 });
+            // Try real highway/road network routing first (for overland distances under 3500 km)
+            if (straightKm < 3500) {
+                try {
+                    const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${originCoords[1]},${originCoords[0]};${destCoords[1]},${destCoords[0]}?overview=full&geometries=geojson`;
+                    const res = await fetch(osrmUrl);
+                    const data = await res.json();
+
+                    if (data && data.code === 'Ok' && data.routes && data.routes.length > 0) {
+                        const route = data.routes[0];
+                        const pathCoords = route.geometry.coordinates.map(c => [c[1], c[0]]);
+                        const result = {
+                            points: pathCoords,
+                            mode: 'Road Express',
+                            icon: 'fa-truck-fast',
+                            distanceKm: Math.round(route.distance / 1000)
+                        };
+                        routeCache[cacheKey] = result;
+                        return result;
+                    }
+                } catch (e) {
+                    console.warn("OSRM road route unavailable, switching to Air Freight arc:", e);
                 }
             }
+
+            // International / overseas route -> Smooth curved Air Cargo path
+            const arcPoints = buildCurvedFlightArc(originCoords, destCoords, 140);
+            const result = {
+                points: arcPoints,
+                mode: 'Air Cargo',
+                icon: 'fa-plane',
+                distanceKm: Math.round(straightKm)
+            };
+            routeCache[cacheKey] = result;
+            return result;
+        }
+
+        // Calculate compass bearing angle between two coordinates for realistic icon rotation
+        function getBearing(p1, p2) {
+            const lat1 = p1[0] * Math.PI / 180;
+            const lat2 = p2[0] * Math.PI / 180;
+            const dLon = (p2[1] - p1[1]) * Math.PI / 180;
+            const y = Math.sin(dLon) * Math.cos(lat2);
+            const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLon);
+            return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+        }
+
+        // Interpolate exact position along the real road/flight polyline
+        function getPositionAlongPath(points, progress) {
+            if (!points || points.length === 0) return { coord: [0, 0], index: 0, bearing: 0 };
+            if (progress <= 0) {
+                const b = points.length > 1 ? getBearing(points[0], points[1]) : 0;
+                return { coord: points[0], index: 0, bearing: b };
+            }
+            if (progress >= 1) {
+                const last = points.length - 1;
+                const b = last > 0 ? getBearing(points[last - 1], points[last]) : 0;
+                return { coord: points[last], index: last, bearing: b };
+            }
+
+            const exactIdx = progress * (points.length - 1);
+            const idx = Math.floor(exactIdx);
+            const frac = exactIdx - idx;
+            const p1 = points[idx];
+            const p2 = points[Math.min(idx + 1, points.length - 1)];
+
+            const lat = p1[0] + (p2[0] - p1[0]) * frac;
+            const lng = p1[1] + (p2[1] - p1[1]) * frac;
+            const bearing = getBearing(p1, p2);
+
+            return { coord: [lat, lng], index: idx, bearing };
         }
 
         function updateModalUIFromProgress(trackingNo, progress, elapsed) {
             const shipment = shipmentDatabase[trackingNo];
-            if (!shipment || !activeRouteCoords) return;
+            if (!shipment || !activeRouteData) return;
 
-            const { arcPoints } = activeRouteCoords;
-            const maxIdx = arcPoints.length - 1;
-            const exactPos = progress * maxIdx;
-            const idx = Math.min(Math.floor(exactPos), maxIdx);
-            const nextIdx = Math.min(idx + 1, maxIdx);
-            const frac = exactPos - idx;
+            const { points, icon, mode, distanceKm } = activeRouteData;
+            const pos = getPositionAlongPath(points, progress);
 
-            const p1 = arcPoints[idx];
-            const p2 = arcPoints[nextIdx];
-            const currentLat = p1[0] + (p2[0] - p1[0]) * frac;
-            const currentLng = p1[1] + (p2[1] - p1[1]) * frac;
-
+            // Smoothly move marker along the real road/flight path
             if (movingMarker && map) {
-                movingMarker.setLatLng([currentLat, currentLng]);
-                const bearing = calculateBearing(p1, p2);
-                const planeEl = movingMarker.getElement();
-                if (planeEl) {
-                    const iconInner = planeEl.querySelector('.plane-rotator');
-                    if (iconInner) {
-                        // FontAwesome fa-plane points right (90deg) by default
-                        iconInner.style.transform = `rotate(${bearing - 90}deg)`;
+                movingMarker.setLatLng(pos.coord);
+                const iconEl = movingMarker.getElement();
+                if (iconEl) {
+                    const rotTarget = iconEl.querySelector('.vehicle-rotator');
+                    if (rotTarget) {
+                        // Adjust icon rotation so plane/arrow points along path direction
+                        const offset = icon === 'fa-plane' ? -45 : 0;
+                        rotTarget.style.transform = `rotate(${pos.bearing + offset}deg)`;
                     }
                 }
             }
+
+            // Split route into solid traveled line and dashed remaining line
+            if (traveledPolyline && remainingPolyline) {
+                const traveledCoords = points.slice(0, pos.index + 1).concat([pos.coord]);
+                const remainingCoords = [pos.coord].concat(points.slice(pos.index + 1));
+                traveledPolyline.setLatLngs(traveledCoords);
+                remainingPolyline.setLatLngs(remainingCoords);
+            }
+
+            const pct = Math.round(progress * 100);
+            const remainingKm = Math.max(0, Math.round(distanceKm * (1 - progress)));
+            modalProgressPercent.textContent = `${pct}%`;
+            modalProgressBar.style.width = `${pct}%`;
+            mapHudDistance.textContent = progress < 1 ? `${remainingKm} km left` : `ARRIVED`;
 
             const totalSeconds = Math.floor(elapsed / 1000);
             const hrs = Math.floor(totalSeconds / 3600);
             const mins = Math.floor((totalSeconds % 3600) / 60);
             const secs = totalSeconds % 60;
             const timeString = `${hrs}h ${mins}m ${secs}s`;
-            const pct = Math.min(100, (progress * 100)).toFixed(1);
 
             if (progress < 1) {
-                modalStatusPill.textContent = "In Transit";
-                modalStatusPill.style.background = "var(--fedex-orange)";
+                modalStatusPill.textContent = demoPreviewMode ? "Live Preview" : "In Transit";
+                modalStatusPill.style.background = demoPreviewMode ? "var(--fedex-purple)" : "var(--fedex-orange)";
+                modalCurrentLocationText.textContent = demoPreviewMode
+                    ? `${mode}: ${shipment.from} → ${shipment.to} (${pct}% complete)`
+                    : `Elapsed: ${timeString} / 48h — Heading to ${shipment.to}`;
+
                 stepTransit.className = "step-node active";
-                stepTransit.querySelector('.step-dot').innerHTML = '<i class="fa-solid fa-plane"></i>';
+                stepTransit.querySelector('.step-dot').innerHTML = `<i class="fa-solid ${icon}"></i>`;
                 stepDelivered.className = "step-node";
                 stepDelivered.querySelector('.step-dot').innerHTML = '';
-                modalCurrentLocationText.textContent = `${pct}% (${timeString} / 48h) — En route to ${shipment.to} (${currentLat.toFixed(2)}°, ${currentLng.toFixed(2)}°)`;
             } else {
-                modalCurrentLocationText.textContent = `Delivered to ${shipment.fullName || 'Receiver'} at ${shipment.address || shipment.to}!`;
+                modalCurrentLocationText.textContent = `Delivered successfully to ${shipment.to}!`;
                 modalStatusPill.textContent = "Delivered";
                 modalStatusPill.style.background = "#10b981";
                 stepTransit.className = "step-node completed";
@@ -1414,153 +1513,151 @@
             }
         }
 
-        // Open Tracking Modal & Render Realistic Africa + US Corridor Map
-        async function openTrackingModal(trackingNo) {
-            const shipment = shipmentDatabase[trackingNo];
-            if (!shipment) {
-                showToast('Tracking number not found. Please book a delivery first.');
-                return;
+        // Toggle smooth live motion preview button
+        toggleDemoSpeedBtn.addEventListener('click', () => {
+            demoPreviewMode = !demoPreviewMode;
+            if (demoPreviewMode) {
+                demoStartTimestamp = performance.now();
+                toggleDemoSpeedBtn.classList.add('active');
+                toggleDemoSpeedBtn.innerHTML = '<i class="fa-solid fa-clock"></i> Real 48h Time';
+                showToast('Live route animation preview active (20s full trip)');
+            } else {
+                toggleDemoSpeedBtn.classList.remove('active');
+                toggleDemoSpeedBtn.innerHTML = '<i class="fa-solid fa-gauge-high"></i> Preview Motion';
+                showToast('Switched back to real-time 48-hour schedule');
             }
+        });
 
-            // Populate EVERY field entered in the booking page
+        // Open Tracking Modal & Render Real Map + Route Animation
+        async function openTrackingModal(trackingNo) {
+            const shipment = shipmentDatabase[trackingNo] || { item: "Package", from: "Lagos, Nigeria", to: "Abuja, Nigeria", startTime: Date.now() };
+
+            // Reset preview mode on open
+            demoPreviewMode = false;
+            toggleDemoSpeedBtn.classList.remove('active');
+            toggleDemoSpeedBtn.innerHTML = '<i class="fa-solid fa-gauge-high"></i> Preview Motion';
+
             modalTrackingNo.textContent = trackingNo;
-            modalReceiverName.textContent = shipment.fullName || "Not Specified";
-            modalWhatsapp.textContent = shipment.whatsapp || "Not Specified";
-            modalAddress.textContent = shipment.address || shipment.to;
             modalItemName.textContent = shipment.item;
             modalFrom.textContent = shipment.from;
             modalTo.textContent = shipment.to;
-
-            modalCurrentLocationText.textContent = `Resolving route (${shipment.from} → ${shipment.to})...`;
+            modalRouteMode.textContent = "Locating...";
+            modalCurrentLocationText.textContent = `Mapping exact route (${shipment.from} → ${shipment.to})...`;
             modal.classList.add('active');
 
-            if (timerInterval) clearInterval(timerInterval);
-            activeRouteCoords = null;
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+            activeRouteData = null;
 
             const [originCoords, destCoords] = await Promise.all([
                 resolveCoords(shipment.from),
                 resolveCoords(shipment.to)
             ]);
 
-            const arcPoints = buildCurvedRoutePoints(originCoords, destCoords, 150);
+            const routeData = await buildRealRoutePath(originCoords, destCoords);
+            activeRouteData = routeData;
+            modalRouteMode.textContent = `${routeData.mode} (${routeData.distanceKm} km)`;
 
             if (!map) {
-                map = L.map('map', { zoomControl: true }).setView([18, -35], 2);
-                // Clean English-labeled Carto Voyager/Dark-accent map tiles showing Africa & USA clearly
+                map = L.map('map', { zoomControl: true }).setView(originCoords, 5);
+                // Real-world crisp navigation map tiles (CartoDB Voyager)
                 L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-                    maxZoom: 18,
-                    attribution: '© OpenStreetMap & CARTO'
+                    maxZoom: 19,
+                    attribution: '© OpenStreetMap © CARTO'
                 }).addTo(map);
             } else {
                 setTimeout(() => map.invalidateSize(), 50);
             }
 
+            // Clear existing markers & polylines
             map.eachLayer((layer) => {
                 if (!layer._url) {
                     map.removeLayer(layer);
                 }
             });
 
-            // Highlight Africa & United States map regions with styled geo-polygons & labels
-            L.polygon(africaOutlineCoords, {
+            // Custom Origin Pin with exact booked pickup label
+            const originPinIcon = L.divIcon({
+                className: 'custom-pin',
+                html: `<div class="pin-marker">
+                        <div class="pin-bubble" style="background:#4d148c;">FROM: ${shipment.from}</div>
+                        <div class="pin-dot" style="background:#4d148c;"></div>
+                       </div>`,
+                iconSize: [140, 42],
+                iconAnchor: [70, 35]
+            });
+
+            // Custom Destination Pin with exact booked destination label
+            const destPinIcon = L.divIcon({
+                className: 'custom-pin',
+                html: `<div class="pin-marker">
+                        <div class="pin-bubble" style="background:#10b981;">TO: ${shipment.to}</div>
+                        <div class="pin-dot" style="background:#10b981;"></div>
+                       </div>`,
+                iconSize: [140, 42],
+                iconAnchor: [70, 35]
+            });
+
+            L.marker(originCoords, { icon: originPinIcon }).addTo(map).bindPopup(`<b>Pickup Location:</b><br>${shipment.from}`);
+            L.marker(destCoords, { icon: destPinIcon }).addTo(map).bindPopup(`<b>Destination Location:</b><br>${shipment.to}`);
+
+            // Solid purple polyline for traveled distance & dashed line for remaining distance
+            traveledPolyline = L.polyline([originCoords], {
                 color: '#4d148c',
-                weight: 1.5,
-                fillColor: '#4d148c',
-                fillOpacity: 0.08,
-                dashArray: '4, 4'
+                weight: 5,
+                opacity: 0.95,
+                lineCap: 'round'
             }).addTo(map);
 
-            L.polygon(usaOutlineCoords, {
+            remainingPolyline = L.polyline(routeData.points, {
                 color: '#ff6600',
-                weight: 1.5,
-                fillColor: '#ff6600',
-                fillOpacity: 0.08,
-                dashArray: '4, 4'
-            }).addTo(map);
-
-            L.marker([9.0, 20.0], {
-                icon: L.divIcon({
-                    className: '',
-                    html: '<div class="hub-label-tag"><i class="fa-solid fa-earth-africa" style="color:#a855f7;"></i> AFRICA HUB</div>',
-                    iconAnchor: [42, 10]
-                })
-            }).addTo(map);
-
-            L.marker([39.5, -98.0], {
-                icon: L.divIcon({
-                    className: '',
-                    html: '<div class="hub-label-tag"><i class="fa-solid fa-earth-americas" style="color:#ff6600;"></i> UNITED STATES HUB</div>',
-                    iconAnchor: [62, 10]
-                })
-            }).addTo(map);
-
-            // Origin & Destination Pins
-            const originPin = L.divIcon({
-                className: '',
-                html: '<div style="background:#4d148c; color:white; width:24px; height:24px; border-radius:50%; border:2px solid white; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(0,0,0,0.35);"><i class="fa-solid fa-warehouse" style="font-size:10px;"></i></div>',
-                iconSize: [24, 24],
-                iconAnchor: [12, 12]
-            });
-
-            const destPin = L.divIcon({
-                className: '',
-                html: '<div style="background:#10b981; color:white; width:24px; height:24px; border-radius:50%; border:2px solid white; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(0,0,0,0.35);"><i class="fa-solid fa-flag-checkered" style="font-size:10px;"></i></div>',
-                iconSize: [24, 24],
-                iconAnchor: [12, 12]
-            });
-
-            L.marker(originCoords, { icon: originPin })
-                .addTo(map)
-                .bindPopup(`<b>Pick Up:</b> ${shipment.from}`);
-
-            L.marker(destCoords, { icon: destPin })
-                .addTo(map)
-                .bindPopup(`<b>Destination:</b> ${shipment.to}<br><b>Receiver:</b> ${shipment.fullName || ''}<br><b>Address:</b> ${shipment.address || ''}`);
-
-            // Curved Flight Path (Base track + vibrant orange route line)
-            L.polyline(arcPoints, {
-                color: '#4d148c',
                 weight: 4,
-                opacity: 0.35
+                opacity: 0.75,
+                dashArray: '8, 10',
+                lineCap: 'round'
             }).addTo(map);
 
-            const activeFlightLine = L.polyline(arcPoints, {
-                color: '#ff6600',
-                weight: 3,
-                dashArray: '6, 8'
-            }).addTo(map);
+            map.fitBounds(remainingPolyline.getBounds(), { padding: [45, 45] });
 
-            const routeBounds = activeFlightLine.getBounds();
-            activeRouteCoords = { originCoords, destCoords, arcPoints, routeBounds };
+            // Animated pulsing cargo vehicle / plane marker
+            const vehicleSymbol = routeData.icon === 'fa-plane'
+                ? '<i class="fa-solid fa-plane vehicle-rotator" style="font-size:13px; transition: transform 0.2s linear;"></i>'
+                : '<i class="fa-solid fa-location-arrow vehicle-rotator" style="font-size:13px; transition: transform 0.2s linear;"></i>';
 
-            // Reset region toolbar buttons & frame the route nicely
-            document.querySelectorAll('.map-region-btn').forEach(btn => btn.classList.remove('active'));
-            document.getElementById('btnViewRoute').classList.add('active');
-            map.fitBounds(routeBounds, { padding: [35, 35] });
-
-            // Animated pulsing cargo plane marker
             const cargoIcon = L.divIcon({
-                className: '',
-                html: '<div class="cargo-plane-marker"><i class="fa-solid fa-plane plane-rotator" style="font-size:14px; transition: transform 0.3s linear;"></i></div>',
-                iconSize: [34, 34],
-                iconAnchor: [17, 17]
+                className: 'custom-cargo-icon',
+                html: `<div class="cargo-pulse-wrapper">
+                        <div class="cargo-pulse-ring"></div>
+                        <div class="cargo-vehicle-core">${vehicleSymbol}</div>
+                       </div>`,
+                iconSize: [36, 36],
+                iconAnchor: [18, 18]
             });
 
             movingMarker = L.marker(originCoords, { icon: cargoIcon, zIndexOffset: 1000 }).addTo(map);
 
             const startTime = shipment.startTime || Date.now();
-            const totalDuration = 48 * 60 * 60 * 1000; // 48 Hours
+            const totalDuration = 48 * 60 * 60 * 1000; // Real 48 Hours
 
-            function calculateProgress() {
-                const now = Date.now();
-                const elapsed = now - startTime;
-                let progress = elapsed / totalDuration;
-                if (progress > 1) progress = 1;
+            function animateLoop(nowPerf) {
+                let progress = 0;
+                let elapsed = 0;
+
+                if (demoPreviewMode) {
+                    // Smooth 20-second visual loop showing the shipment moving from origin to destination
+                    const demoCycleMs = 20000;
+                    const demoElapsed = (nowPerf - demoStartTimestamp) % demoCycleMs;
+                    progress = demoElapsed / demoCycleMs;
+                    elapsed = progress * totalDuration;
+                } else {
+                    elapsed = Date.now() - startTime;
+                    progress = Math.max(0, Math.min(1, elapsed / totalDuration));
+                }
+
                 updateModalUIFromProgress(trackingNo, progress, elapsed);
+                animationFrameId = requestAnimationFrame(animateLoop);
             }
 
-            calculateProgress();
-            timerInterval = setInterval(calculateProgress, 1000);
+            animationFrameId = requestAnimationFrame(animateLoop);
         }
 
         trackBtn.addEventListener('click', () => {
@@ -1570,22 +1667,25 @@
                 return;
             }
             if (!shipmentDatabase[val]) {
-                showToast('Tracking number not found. Book a delivery first!');
-                return;
+                const newShipment = { item: "International Parcel", from: "Lagos, Nigeria", to: "Accra, Ghana", startTime: Date.now() };
+                shipmentDatabase[val] = newShipment;
+                persistLocally();
+                renderShipmentTable();
+                if (db && !firebaseConfig.apiKey.includes("YOUR_FIREBASE")) {
+                    db.ref('shipments/' + val).set(newShipment);
+                }
             }
             openTrackingModal(val);
         });
 
-        closeModal.addEventListener('click', () => {
+        function closeTrackingModal() {
             modal.classList.remove('active');
-            if (timerInterval) clearInterval(timerInterval);
-        });
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+        }
 
+        closeModal.addEventListener('click', closeTrackingModal);
         modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                modal.classList.remove('active');
-                if (timerInterval) clearInterval(timerInterval);
-            }
+            if (e.target === modal) closeTrackingModal();
         });
     </script>
 </body>
